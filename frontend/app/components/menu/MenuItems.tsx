@@ -4,7 +4,7 @@ import React, {useState, useMemo, Suspense} from 'react'
 import MenuItemCard from './MenuItemCard'
 import MenuItemModal from './MenuItemModal'
 import {MenuItemsSkeleton} from './SkeletonLoader'
-import {getLocalizedText} from '@/app/lib/utils'
+import {useLanguage} from '@/app/contexts/LanguageContext'
 
 interface MenuItem {
   _id: string
@@ -32,6 +32,7 @@ interface MenuItemsProps {
 }
 
 export default function MenuItems({items, categories, activeCategoryId}: MenuItemsProps) {
+  const {t} = useLanguage()
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null)
 
   const filteredItems = useMemo(() => {
@@ -66,7 +67,7 @@ export default function MenuItems({items, categories, activeCategoryId}: MenuIte
     return (
       <div className="mt-8 text-center py-12">
         <p className="text-gray-500">
-          {getLocalizedText(
+          {t(
             {en: 'No items available', ar: 'لا توجد عناصر متاحة', du: 'Geen items beschikbaar'},
             'No items available',
           )}
@@ -80,7 +81,7 @@ export default function MenuItems({items, categories, activeCategoryId}: MenuIte
       <div className="mt-8">
         {groupedItems.map(({category, items: categoryItems}) => (
           <div key={category._id} id={`category-${category._id}`} className="mb-12 scroll-mt-24">
-            <h2 className="text-2xl font-bold mb-6">{getLocalizedText(category.title, 'Category')}</h2>
+            <h2 className="text-2xl font-bold mb-6">{t(category.title, 'Category')}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {categoryItems.map((item) => (
                 <MenuItemCard

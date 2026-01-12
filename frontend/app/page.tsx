@@ -13,7 +13,7 @@ export default async function RootPage() {
     stega: false,
   })
 
-  const typedSettings = (settings as SiteSettings) || {}
+  const typedSettings = (settings as unknown as SiteSettings) || {}
   const defaultLanguage = (typedSettings.defaultLanguage || 'en') as SupportedLanguage
   redirect(`/${defaultLanguage}`)
 }

@@ -1,11 +1,15 @@
 import Link from 'next/link'
-import {settingsQuery} from '@/sanity/lib/queries'
+import {siteSettingsQuery} from '@/sanity/lib/queries'
 import {sanityFetch} from '@/sanity/lib/live'
+import type {SiteSettings} from '@/app/types/siteSettings'
 
 export default async function Header() {
   const {data: settings} = await sanityFetch({
-    query: settingsQuery,
+    query: siteSettingsQuery,
+    stega: false,
   })
+
+  const typedSettings = (settings as unknown as SiteSettings) || {}
 
   return (
     <header className="fixed z-50 h-24 inset-0 bg-white/80 flex items-center backdrop-blur-lg">
@@ -13,7 +17,7 @@ export default async function Header() {
         <div className="flex items-center justify-between gap-5">
           <Link className="flex items-center gap-2" href="/">
             <span className="text-lg sm:text-2xl pl-2 font-semibold">
-              {settings?.title || 'Sanity + Next.js'}
+              {typedSettings.name || 'E-Menu'}
             </span>
           </Link>
 

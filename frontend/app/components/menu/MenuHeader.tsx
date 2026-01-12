@@ -29,7 +29,7 @@ export default function MenuHeader({settings}: MenuHeaderProps) {
             {logo && (
               <div className="relative h-10 w-auto md:h-12">
                 <Image
-                  src={urlForImage(logo)?.width(200).height(80).fit('contain').url() || ''}
+                  src={urlForImage(logo)?.width(200).height(80).url() || ''}
                   alt={settings.name || 'Logo'}
                   fill
                   className="object-contain object-left"
