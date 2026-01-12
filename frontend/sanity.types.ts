@@ -554,63 +554,30 @@ export type AllSanitySchemaTypes =
 
 export declare const internalGroqTypeReferenceTo: unique symbol
 
+// Source: sanity/lib/menuQueries.ts
+// Variable: menuCategoriesQuery
+// Query: *[_type == "menuCategory" && isActive == true] | order(order asc) {    _id,    title,    "slug": slug.current,    image,    order,    isActive,  }
+export type MenuCategoriesQueryResult = Array<never>
+
+// Source: sanity/lib/menuQueries.ts
+// Variable: menuItemsQuery
+// Query: *[_type == "menuItem" && availability == "available"] | order(featured desc, order asc) {    _id,    title,    description,    image,    "category": category->{      _id,      title,      "slug": slug.current,    },    basePrice,    availability,    featured,    allergens,    calories,    "modifierGroups": modifierGroups[]->{      _id,      title,      required,      minSelection,      maxSelection,      "options": *[_type == "modifierOption" && references(^._id)] | order(title.en asc) {        _id,        title,        priceDelta,      },    },    order,  }
+export type MenuItemsQueryResult = Array<never>
+
+// Source: sanity/lib/menuQueries.ts
+// Variable: menuItemsByCategoryQuery
+// Query: *[_type == "menuItem" && category._ref == $categoryId && availability == "available"] | order(featured desc, order asc) {    _id,    title,    description,    image,    basePrice,    availability,    featured,    allergens,    calories,    "modifierGroups": modifierGroups[]->{      _id,      title,      required,      minSelection,      maxSelection,      "options": *[_type == "modifierOption" && references(^._id)] | order(title.en asc) {        _id,        title,        priceDelta,      },    },    order,  }
+export type MenuItemsByCategoryQueryResult = Array<never>
+
+// Source: sanity/lib/menuQueries.ts
+// Variable: menuItemQuery
+// Query: *[_type == "menuItem" && _id == $itemId][0] {    _id,    title,    description,    image,    "category": category->{      _id,      title,      "slug": slug.current,    },    basePrice,    availability,    featured,    allergens,    calories,    "modifierGroups": modifierGroups[]->{      _id,      title,      required,      minSelection,      maxSelection,      "options": *[_type == "modifierOption" && references(^._id)] | order(title.en asc) {        _id,        title,        priceDelta,      },    },    order,  }
+export type MenuItemQueryResult = null
+
 // Source: sanity/lib/queries.ts
-// Variable: settingsQuery
-// Query: *[_type == "settings"][0]
-export type SettingsQueryResult = {
-  _id: string
-  _type: 'settings'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title: string
-  description?: Array<{
-    children?: Array<{
-      marks?: Array<string>
-      text?: string
-      _type: 'span'
-      _key: string
-    }>
-    style?: 'normal'
-    listItem?: never
-    markDefs?: Array<{
-      linkType?: 'href' | 'page' | 'post'
-      href?: string
-      page?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'page'
-      }
-      post?: {
-        _ref: string
-        _type: 'reference'
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: 'post'
-      }
-      openInNewTab?: boolean
-      _type: 'link'
-      _key: string
-    }>
-    level?: number
-    _type: 'block'
-    _key: string
-  }>
-  ogImage?: {
-    asset?: {
-      _ref: string
-      _type: 'reference'
-      _weak?: boolean
-      [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-    }
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    metadataBase?: string
-    _type: 'image'
-  }
-} | null
+// Variable: siteSettingsQuery
+// Query: *[_type == "siteSettings"][0]{  _id,  name,  logoLight,  logoDark,  favicon,  defaultLanguage,  supportedLanguages,  rtlLanguages,  defaultCurrency,  supportedCurrencies,  currencyDisplay,  theme,  seo,  hideBranding,}
+export type SiteSettingsQueryResult = null
 
 // Source: sanity/lib/queries.ts
 // Variable: getPageQuery
@@ -901,7 +868,11 @@ export type PagesSlugsResult = Array<{
 import '@sanity/client'
 declare module '@sanity/client' {
   interface SanityQueries {
-    '*[_type == "settings"][0]': SettingsQueryResult
+    '\n  *[_type == "menuCategory" && isActive == true] | order(order asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    image,\n    order,\n    isActive,\n  }\n': MenuCategoriesQueryResult
+    '\n  *[_type == "menuItem" && availability == "available"] | order(featured desc, order asc) {\n    _id,\n    title,\n    description,\n    image,\n    "category": category->{\n      _id,\n      title,\n      "slug": slug.current,\n    },\n    basePrice,\n    availability,\n    featured,\n    allergens,\n    calories,\n    "modifierGroups": modifierGroups[]->{\n      _id,\n      title,\n      required,\n      minSelection,\n      maxSelection,\n      "options": *[_type == "modifierOption" && references(^._id)] | order(title.en asc) {\n        _id,\n        title,\n        priceDelta,\n      },\n    },\n    order,\n  }\n': MenuItemsQueryResult
+    '\n  *[_type == "menuItem" && category._ref == $categoryId && availability == "available"] | order(featured desc, order asc) {\n    _id,\n    title,\n    description,\n    image,\n    basePrice,\n    availability,\n    featured,\n    allergens,\n    calories,\n    "modifierGroups": modifierGroups[]->{\n      _id,\n      title,\n      required,\n      minSelection,\n      maxSelection,\n      "options": *[_type == "modifierOption" && references(^._id)] | order(title.en asc) {\n        _id,\n        title,\n        priceDelta,\n      },\n    },\n    order,\n  }\n': MenuItemsByCategoryQueryResult
+    '\n  *[_type == "menuItem" && _id == $itemId][0] {\n    _id,\n    title,\n    description,\n    image,\n    "category": category->{\n      _id,\n      title,\n      "slug": slug.current,\n    },\n    basePrice,\n    availability,\n    featured,\n    allergens,\n    calories,\n    "modifierGroups": modifierGroups[]->{\n      _id,\n      title,\n      required,\n      minSelection,\n      maxSelection,\n      "options": *[_type == "modifierOption" && references(^._id)] | order(title.en asc) {\n        _id,\n        title,\n        priceDelta,\n      },\n    },\n    order,\n  }\n': MenuItemQueryResult
+    '*[_type == "siteSettings"][0]{\n  _id,\n  name,\n  logoLight,\n  logoDark,\n  favicon,\n  defaultLanguage,\n  supportedLanguages,\n  rtlLanguages,\n  defaultCurrency,\n  supportedCurrencies,\n  currencyDisplay,\n  theme,\n  seo,\n  hideBranding,\n}': SiteSettingsQueryResult
     '\n  *[_type == \'page\' && slug.current == $slug][0]{\n    _id,\n    _type,\n    name,\n    slug,\n    heading,\n    subheading,\n    "pageBuilder": pageBuilder[]{\n      ...,\n      _type == "callToAction" => {\n        ...,\n        button {\n          ...,\n          \n  link {\n      ...,\n      \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n      }\n\n        }\n      },\n      _type == "infoSection" => {\n        content[]{\n          ...,\n          markDefs[]{\n            ...,\n            \n  _type == "link" => {\n    "page": page->slug.current,\n    "post": post->slug.current\n  }\n\n          }\n        }\n      },\n    },\n  }\n': GetPageQueryResult
     '\n  *[_type == "page" || _type == "post" && defined(slug.current)] | order(_type asc) {\n    "slug": slug.current,\n    _type,\n    _updatedAt,\n  }\n': SitemapDataResult
     '\n  *[_type == "post" && defined(slug.current)] | order(date desc, _updatedAt desc) {\n    \n  _id,\n  "status": select(_originalId in path("drafts.**") => "draft", "published"),\n  "title": coalesce(title, "Untitled"),\n  "slug": slug.current,\n  excerpt,\n  coverImage,\n  "date": coalesce(date, _updatedAt),\n  "author": author->{firstName, lastName, picture},\n\n  }\n': AllPostsQueryResult

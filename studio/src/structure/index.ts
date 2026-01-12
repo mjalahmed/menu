@@ -1,29 +1,48 @@
-import {CogIcon} from '@sanity/icons'
+import {CogIcon, DocumentIcon, TagIcon, ListIcon, CircleIcon} from '@sanity/icons'
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
-import pluralize from 'pluralize-esm'
 
 /**
- * Structure builder is useful whenever you want to control how documents are grouped and
- * listed in the studio or for adding additional in-studio previews or content to documents.
+ * Structure builder for organizing the e-menu platform documents
  * Learn more: https://www.sanity.io/docs/structure-builder-introduction
  */
 
-const DISABLED_TYPES = ['settings', 'assist.instruction.context']
+const DISABLED_TYPES = ['siteSettings', 'assist.instruction.context']
 
 export const structure: StructureResolver = (S: StructureBuilder) =>
   S.list()
-    .title('Website Content')
+    .title('E-Menu Platform')
     .items([
-      ...S.documentTypeListItems()
-        // Remove the "assist.instruction.context" and "settings" content  from the list of content types
-        .filter((listItem: any) => !DISABLED_TYPES.includes(listItem.getId()))
-        // Pluralize the title of each document type.  This is not required but just an option to consider.
-        .map((listItem) => {
-          return listItem.title(pluralize(listItem.getTitle() as string))
-        }),
-      // Settings Singleton in order to view/edit the one particular document for Settings.  Learn more about Singletons: https://www.sanity.io/docs/create-a-link-to-a-single-edit-page-in-your-main-document-type-list
+      // Site Settings Singleton
       S.listItem()
         .title('Site Settings')
-        .child(S.document().schemaType('settings').documentId('siteSettings'))
+        .child(S.document().schemaType('siteSettings').documentId('siteSettings'))
         .icon(CogIcon),
+      
+      // Menu Section
+      S.divider(),
+      S.listItem()
+        .title('Menu Categories')
+        .schemaType('menuCategory')
+        .child(S.documentTypeList('menuCategory').title('Menu Categories'))
+        .icon(TagIcon),
+      
+      S.listItem()
+        .title('Menu Items')
+        .schemaType('menuItem')
+        .child(S.documentTypeList('menuItem').title('Menu Items'))
+        .icon(DocumentIcon),
+      
+      // Modifiers Section
+      S.divider(),
+      S.listItem()
+        .title('Modifier Groups')
+        .schemaType('modifierGroup')
+        .child(S.documentTypeList('modifierGroup').title('Modifier Groups'))
+        .icon(ListIcon),
+      
+      S.listItem()
+        .title('Modifier Options')
+        .schemaType('modifierOption')
+        .child(S.documentTypeList('modifierOption').title('Modifier Options'))
+        .icon(CircleIcon),
     ])

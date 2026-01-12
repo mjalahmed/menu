@@ -1,6 +1,24 @@
 import {defineQuery} from 'next-sanity'
 
-export const settingsQuery = defineQuery(`*[_type == "settings"][0]`)
+export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0]{
+  _id,
+  name,
+  logoLight,
+  logoDark,
+  favicon,
+  defaultLanguage,
+  supportedLanguages,
+  rtlLanguages,
+  defaultCurrency,
+  supportedCurrencies,
+  currencyDisplay,
+  theme,
+  seo,
+  hideBranding,
+}`)
+
+// Legacy settings query for backward compatibility
+export const settingsQuery = siteSettingsQuery
 
 const postFields = /* groq */ `
   _id,

@@ -32,15 +32,15 @@ const homeLocation = {
 
 // resolveHref() is a convenience function that resolves the URL
 // path for different document types and used in the presentation tool.
-function resolveHref(documentType?: string, slug?: string): string | undefined {
+function resolveHref(documentType?: string, slug?: string, lang?: string): string | undefined {
+  const langPrefix = lang ? `/${lang}` : ''
   switch (documentType) {
-    case 'post':
-      return slug ? `/posts/${slug}` : undefined
-    case 'page':
-      return slug ? `/${slug}` : undefined
+    case 'menuCategory':
+      return slug ? `${langPrefix}/category/${slug}` : undefined
+    case 'menuItem':
+      return slug ? `${langPrefix}/item/${slug}` : undefined
     default:
-      console.warn('Invalid document type:', documentType)
-      return undefined
+      return langPrefix || '/'
   }
 }
 
@@ -66,48 +66,48 @@ export default defineConfig({
         mainDocuments: defineDocuments([
           {
             route: '/',
-            filter: `_type == "settings" && _id == "siteSettings"`,
+            filter: `_type == "siteSettings" && _id == "siteSettings"`,
           },
           {
-            route: '/:slug',
-            filter: `_type == "page" && slug.current == $slug || _id == $slug`,
-          },
-          {
-            route: '/posts/:slug',
-            filter: `_type == "post" && slug.current == $slug || _id == $slug`,
+            route: '/:lang',
+            filter: `_type == "siteSettings" && _id == "siteSettings"`,
           },
         ]),
         // Locations Resolver API allows you to define where data is being used in your application. https://www.sanity.io/docs/visual-editing/presentation-resolver-api#8d8bca7bfcd7
         locations: {
-          settings: defineLocations({
+          siteSettings: defineLocations({
             locations: [homeLocation],
             message: 'This document is used on all pages',
             tone: 'positive',
           }),
-          page: defineLocations({
+          menuCategory: defineLocations({
             select: {
-              name: 'name',
+              title: 'title.en',
               slug: 'slug.current',
             },
             resolve: (doc) => ({
               locations: [
                 {
-                  title: doc?.name || 'Untitled',
-                  href: resolveHref('page', doc?.slug)!,
+                  title: doc?.title || 'Untitled Category',
+                  href: resolveHref('menuCategory', doc?.slug)!,
                 },
-              ],
+                {
+                  title: 'Home',
+                  href: '/',
+                } satisfies DocumentLocation,
+              ].filter(Boolean) as DocumentLocation[],
             }),
           }),
-          post: defineLocations({
+          menuItem: defineLocations({
             select: {
-              title: 'title',
-              slug: 'slug.current',
+              title: 'title.en',
+              slug: '_id',
             },
             resolve: (doc) => ({
               locations: [
                 {
-                  title: doc?.title || 'Untitled',
-                  href: resolveHref('post', doc?.slug)!,
+                  title: doc?.title || 'Untitled Item',
+                  href: resolveHref('menuItem', doc?.slug)!,
                 },
                 {
                   title: 'Home',
